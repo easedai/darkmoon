@@ -6,7 +6,7 @@ Last Updated: 2026-11-24
 
 ## In Progress
 
-_None._
+- [ ] Verify #653 journey evidence on Actions: downloadable HTML, successful gameplay video and failed-attempt diagnostics.
 
 ## Done
 

@@ -14,6 +14,7 @@ on:
     branches: [main]
     paths:
       - 'tests/journeys/**'
+      - 'scripts/check-journey-browser.mjs'
       - 'config/playwright.journeys.config.ts'
       - 'config/playwright.config.ts'
       - '.github/workflows/journeys.yml'
@@ -36,7 +37,7 @@ jobs:
     with:
       # Keep in step with @playwright/test in package.json (1.66.0).
       image: mcr.microsoft.com/playwright:v1.66.0-jammy
-      command: npm run test:journeys
+      command: node scripts/check-journey-browser.mjs && npm run test:journeys
       features: promo/spots.json
       kit-ref: 726c4d62ed58d3c98737cebf569395a0fbb19176 # same commit as the workflow ref above; bump both together
       repro: |
@@ -54,7 +55,7 @@ jobs:
     with:
       # Keep in step with @playwright/test in package.json (1.66.0).
       image: mcr.microsoft.com/playwright:v1.66.0-jammy
-      command: npm run test:journeys
+      command: node scripts/check-journey-browser.mjs && npm run test:journeys
       features: promo/spots.json
       kit-ref: 726c4d62ed58d3c98737cebf569395a0fbb19176 # same commit as the workflow ref above; bump both together
       repro: |
